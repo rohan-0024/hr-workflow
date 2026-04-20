@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-04-19T06:00:00.000Z",
+  "nodes": [
+    {
+      "id": "start-demo1",
+      "type": "start",
+      "position": { "x": 400, "y": 40 },
+      "data": {
+        "title": "Employee Onboarding",
+        "metadata": [
+          { "key": "department", "value": "Engineering" },
+          { "key": "location", "value": "Remote" }
+        ]
+      }
+    },
+    {
+      "id": "task-demo1",
+      "type": "task",
+      "position": { "x": 380, "y": 180 },
+      "data": {
+        "title": "Collect Documents",
+        "description": "Collect ID proof, address proof, education certificates",
+        "assignee": "HR Coordinator",
+        "dueDate": "2026-05-01",
+        "customFields": [
+          { "key": "priority", "value": "high" }
+        ]
+      }
+    },
+    {
+      "id": "approval-demo1",
+      "type": "approval",
+      "position": { "x": 380, "y": 340 },
+      "data": {
+        "title": "Manager Approval",
+        "approverRole": "Manager",
+        "autoApproveThreshold": 3
+      }
+    },
+    {
+      "id": "automated-demo1",
+      "type": "automated",
+      "position": { "x": 380, "y": 500 },
+      "data": {
+        "title": "Send Welcome Email",
+        "actionId": "send_email",
+        "actionParams": {
+          "to": "new.employee@company.com",
+          "subject": "Welcome to the team!",
+          "body": "We're excited to have you onboard."
+        }
+      }
+    },
+    {
+      "id": "automated-demo2",
+      "type": "automated",
+      "position": { "x": 380, "y": 660 },
+      "data": {
+        "title": "Create HRIS Record",
+        "actionId": "update_hris",
+        "actionParams": {
+          "employeeId": "EMP-NEW",
+          "field": "status",
+          "value": "active"
+        }
+      }
+    },
+    {
+      "id": "end-demo1",
+      "type": "end",
+      "position": { "x": 400, "y": 820 },
+      "data": {
+        "title": "Onboarding Complete",
+        "endMessage": "Employee onboarding process completed successfully!",
+        "showSummary": true
+      }
+    }
+  ],
+  "edges": [
+    { "id": "edge-d1", "source": "start-demo1", "target": "task-demo1", "sourceHandle": "start-demo1-source", "targetHandle": "task-demo1-target" },
+    { "id": "edge-d2", "source": "task-demo1", "target": "approval-demo1", "sourceHandle": "task-demo1-source", "targetHandle": "approval-demo1-target" },
+    { "id": "edge-d3", "source": "approval-demo1", "target": "automated-demo1", "sourceHandle": "approval-demo1-source", "targetHandle": "automated-demo1-target" },
+    { "id": "edge-d4", "source": "automated-demo1", "target": "automated-demo2", "sourceHandle": "automated-demo1-source", "targetHandle": "automated-demo2-target" },
+    { "id": "edge-d5", "source": "automated-demo2", "target": "end-demo1", "sourceHandle": "automated-demo2-source", "targetHandle": "end-demo1-target" }
+  ]
+}
